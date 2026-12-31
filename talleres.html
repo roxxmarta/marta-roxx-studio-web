@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>marta roxx · talleres</title>
+<style>@font-face{font-family:'Work Sans';src:url(fonts/work-sans.woff2) format('woff2');font-weight:100 900;font-display:swap}@font-face{font-family:'Newsreader';src:url(fonts/fraunces.woff2) format('woff2');font-weight:200 800;font-display:swap}@font-face{font-family:'Bricolage Grotesque';src:url(fonts/bricolage.woff2) format('woff2');font-weight:200 800;font-display:swap}@font-face{font-family:'JetBrains Mono';src:url(fonts/jb-400.woff2) format('woff2');font-weight:400;font-display:swap}@font-face{font-family:'JetBrains Mono';src:url(fonts/jb-500.woff2) format('woff2');font-weight:500 700;font-display:swap}.logo-fijo svg{transition:transform .6s cubic-bezier(.2,.8,.2,1)}.logo-fijo:hover svg{transform:rotate(45deg)}</style>
+<style>
+body{margin:0;background:#f5f4ec}
+a{color:#0A4235}a:hover{color:#C8D4FA}
+.btn:hover,.btn:focus-visible{background:#0A4235!important;color:#f5f4ec!important}
+.btn-claro:hover,.btn-claro:focus-visible{background:#f5f4ec!important;color:#0A4235!important}
+@supports (animation-timeline: view()){
+.rv{animation:rv linear both;animation-timeline:view();animation-range:entry 0% cover 45%}
+@keyframes rv{from{clip-path:inset(14% 10% 14% 10%);transform:scale(1.18)}to{clip-path:inset(0);transform:scale(1)}}
+.hero-img{animation:heroz linear both;animation-timeline:scroll(nearest);animation-range:0 760px}
+@keyframes heroz{from{transform:scale(1)}to{transform:scale(1.15)}}
+}
+@media (prefers-reduced-motion:reduce){.rv,.hero-img{animation:none!important}}
+.menu{position:fixed;right:clamp(12px,2vw,28px);bottom:clamp(12px,2vw,28px);z-index:10;background:#f5f4ec;color:#0A4235;border:1px solid #0A4235;font-family:'Work Sans','Helvetica Neue',Arial,sans-serif;min-width:0;transition:min-width .5s cubic-bezier(.2,.8,.2,1)}
+.menu.ampliado{min-width:180px}
+@media (hover:hover) and (pointer:fine){.menu.ampliado .menu__abre{display:none}.menu.ampliado ul{border-top:0}}
+.menu__abre{display:flex;align-items:center;width:100%;min-height:38px;border:0;background:none;padding:0 12px;font:12px/1 'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.07em;color:#0A4235;cursor:pointer;text-align:center;justify-content:center;box-sizing:border-box}
+.menu ul{list-style:none;margin:0;padding:0 12px;overflow:hidden;max-height:0;opacity:0;transition:max-height .5s cubic-bezier(.2,.8,.2,1),opacity .3s}
+.menu.ampliado ul{max-height:340px;opacity:1;border-top:1px solid #0A4235;padding-top:4px;padding-bottom:4px}
+.menu .mi{display:flex;align-items:center;gap:8px;min-height:28px;font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:#0A4235;text-decoration:none;white-space:nowrap}
+.menu .mi::before{content:"";width:9px;height:9px;border-radius:50%;border:1px solid #0A4235;flex:none;transition:background .3s,transform .3s}
+.menu .mi:hover::before,.menu .mi:focus-visible::before,.menu .mi[aria-current="page"]::before{background:var(--dot);transform:scale(1.25)}
+.menu .reserva{display:flex;justify-content:center;align-items:center;max-height:0;opacity:0;overflow:hidden;margin:0;background:#E9C2F8;border-top:0 solid #0A4235;color:#0A4235;text-decoration:none;font-size:12px;text-transform:uppercase;letter-spacing:.07em;transition:max-height .5s cubic-bezier(.2,.8,.2,1),opacity .3s}
+.menu.ampliado .reserva{min-height:38px;max-height:60px;opacity:1;border-top-width:1px}
+.menu .reserva:hover,.menu .reserva:focus-visible{background:#0A4235;color:#E9C2F8}
+@media (prefers-reduced-motion:reduce){.menu,.menu ul,.menu .reserva{transition:none}}
+.cursor{position:fixed;left:0;top:0;z-index:80;width:16px;height:16px;box-sizing:border-box;border-radius:999px;background:#f5f4ec;border:1px solid #0A4235;pointer-events:none;transform:translate(-50%,-50%);opacity:0;display:flex;align-items:center;justify-content:center;overflow:hidden;white-space:nowrap;font:12px/1 'JetBrains Mono',ui-monospace,monospace;text-transform:uppercase;letter-spacing:.07em;color:#0A4235;transition:width .35s cubic-bezier(.2,.8,.2,1),height .35s cubic-bezier(.2,.8,.2,1),opacity .2s}
+.cursor span{opacity:0;transition:opacity .2s}
+.cursor.grande{height:36px;width:calc(var(--n,0) * (1ch + .07em) + 30px)}
+.cursor.grande span{opacity:1}
+.con-cursor,.con-cursor *{cursor:none!important}
+.modal-fondo{position:fixed;inset:0;z-index:70;background:rgba(2,36,20,.62);display:flex;align-items:flex-start;justify-content:center;padding:clamp(12px,4vh,48px) clamp(12px,3vw,40px);overflow-y:auto;box-sizing:border-box}
+.modal{position:relative;width:min(1080px,100%);background:#f5f4ec;color:#0A4235;border:1px solid #0A4235;animation:modalin .45s cubic-bezier(.2,.8,.2,1) both}
+@keyframes modalin{from{opacity:0;transform:translateY(24px)}}
+.modal-cerrar{position:sticky;top:0;float:right;width:52px;height:52px;border:0;background:#0A4235;color:#f5f4ec;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:1}
+.modal-cerrar:hover,.modal-cerrar:focus-visible{background:#E9C2F8;color:#0A4235}
+.galeria{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.galeria img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.galeria img:first-child{grid-column:1/-1;aspect-ratio:16/10}
+.tarjeta{all:unset;box-sizing:border-box;display:flex;flex-direction:column;gap:14px;width:100%;cursor:pointer}
+.tarjeta:focus-visible{outline:2px solid #0A4235;outline-offset:6px}
+
+.tarjeta:has(img){outline:1px solid #0A4235;outline-offset:6px}
+.tarjeta:has(img):focus-visible{outline-width:2px}
+.t-foto{display:block;overflow:hidden}
+.t-foto img{transition:scale .6s cubic-bezier(.2,.8,.2,1)}
+.tarjeta:hover .t-foto img,.tarjeta:focus-visible .t-foto img{scale:1.08}
+@media (prefers-reduced-motion:reduce){.t-foto img{transition:none}}
+.mbtn{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid #0A4235;background:transparent;color:#0A4235;font:12px/1 'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.07em;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
+.mbtn:hover,.mbtn:focus-visible{background:#0A4235;color:#f5f4ec}
+@media (prefers-reduced-motion:reduce){.modal{animation:none}}
+@media (prefers-reduced-motion:reduce){.cursor,.cursor span{transition:none}}
+
+nav.menu,nav.menu.ampliado{position:static;background:none;border:0;min-width:0;transition:none}
+nav.menu .menu__abre,nav.menu.ampliado .menu__abre{display:flex;gap:10px;position:fixed;top:clamp(12px,2vw,24px);right:clamp(12px,2vw,28px);z-index:13;width:auto;min-height:44px;padding:0 16px;background:#f5f4ec;border:1px solid #0A4235;color:#0A4235;font-size:0;text-transform:none}
+nav.menu .menu__abre::before{content:"+  Menú";white-space:pre;font-size:13px}
+nav.menu.ampliado .menu__abre{background:transparent;border-color:transparent}
+nav.menu.ampliado .menu__abre::before{content:"—  Cerrar"}
+nav.menu::before{content:"";position:fixed;inset:0;z-index:11;background:rgba(2,36,20,.18);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
+nav.menu.ampliado::before{opacity:1;visibility:visible}
+.menu__panel{position:fixed;top:0;right:0;bottom:0;z-index:12;box-sizing:border-box;width:max(360px,45vw);max-width:100%;display:flex;flex-direction:column;justify-content:safe center;overflow-y:auto;padding:80px clamp(24px,3vw,48px) 40px;background:#E9C2F8;transform:translateX(100%);visibility:hidden;transition:transform .5s cubic-bezier(.2,.8,.2,1),visibility .5s}
+nav.menu.ampliado .menu__panel{transform:none;visibility:visible}
+nav.menu ul,nav.menu.ampliado ul{max-height:none;opacity:1;overflow:visible;border:0;padding:0;margin:0}
+nav.menu .mi{min-height:0;gap:0;padding:2px 0;font:300 clamp(40px,11vw,56px)/1 'Newsreader', Georgia, serif;letter-spacing:-.03em;letter-spacing:-.01em;text-transform:none;white-space:normal;transition:transform .3s}
+nav.menu .mi::before{display:none}
+
+
+nav.menu .reserva,nav.menu.ampliado .reserva{justify-content:flex-start;align-self:flex-start;flex:none;max-height:none;min-height:32px;opacity:1;background:none;border:0;margin-top:40px;font-size:13px;text-transform:none}
+nav.menu .reserva:hover,nav.menu .reserva:focus-visible{background:none;color:#0A4235;text-decoration:none}
+@media (prefers-reduced-motion:reduce){nav.menu::before,.menu__panel,nav.menu .mi{transition:none}}
+
+/* hover-unico */
+.cursor{border:0!important;background:#0A4235!important}
+.cursor[data-tono="oscuro"]{background:#f5f4ec!important}
+.cursor.grande{width:36px!important;height:36px!important;background:rgba(2,36,20,.35)!important}
+.cursor.grande[data-tono="oscuro"]{background:rgba(245,244,236,.45)!important}.cursor span{display:none!important}
+.cursor{transition:width .35s cubic-bezier(.2,.8,.2,1),height .35s cubic-bezier(.2,.8,.2,1),background-color .25s,opacity .2s!important}
+@media (prefers-reduced-motion:reduce){.cursor{transition:none!important}}
+a,.btn,.btn-claro,.mbtn,.menu__abre,.menu .mi,.menu .reserva,.tarjeta .t-tit{transition:color .2s,background-color .2s,border-color .2s}
+a:hover,a:hover .t-tit,.tarjeta:hover .t-tit{color:#0A4235!important;text-decoration:none!important;text-underline-offset:4px}a.btn:hover,a.btn-claro:hover,a.mbtn:hover,a.tarjeta:hover,a.caso-card:hover{text-decoration:none!important}
+[style*="background: #0A4235"] a:hover,[style*="background: #0A4235"] a:focus-visible,[style*="background:#0A4235"] a:hover,[style*="background:#0A4235"] a:focus-visible,footer a:hover,footer a:focus-visible{color:#E9C2F8!important}
+nav.menu .mi:hover,nav.menu .mi:focus-visible,nav.menu .mi[aria-current="page"],nav.menu .reserva:hover,nav.menu .reserva:focus-visible{color:#E9C2F8!important;text-decoration:none!important;transform:none!important}
+nav.menu .mi:hover,nav.menu .mi:focus-visible,nav.menu .reserva:hover,nav.menu .reserva:focus-visible{color:#f5f4ec!important}
+nav.menu .menu__abre:hover{color:#0A4235!important;background:#E9C2F8!important;border-color:#0A4235!important}
+nav.menu.ampliado .menu__abre:hover{border-color:transparent!important}
+.btn.btn:hover,.btn.btn:focus-visible,.btn-claro.btn-claro:hover,.btn-claro.btn-claro:focus-visible,.mbtn.mbtn:hover,.mbtn.mbtn:focus-visible{background:#FF6733!important;border-color:#FF6733!important;color:#0A4235!important}
+[style*="background: #0A4235"] .btn.btn:hover,[style*="background: #0A4235"] .btn.btn:focus-visible,[style*="background:#0A4235"] .btn.btn:hover,[style*="background:#0A4235"] .btn.btn:focus-visible,footer .btn.btn:hover,footer .btn.btn:focus-visible,[style*="background: #0A4235"] .btn-claro.btn-claro:hover,[style*="background: #0A4235"] .btn-claro.btn-claro:focus-visible,[style*="background:#0A4235"] .btn-claro.btn-claro:hover,[style*="background:#0A4235"] .btn-claro.btn-claro:focus-visible,footer .btn-claro.btn-claro:hover,footer .btn-claro.btn-claro:focus-visible{background:#f5f4ec!important;color:#0A4235!important}
+</style>
+<style>body{font-family:'Work Sans','Helvetica Neue',Arial,sans-serif}.btn,.mbtn,button,input,textarea,select,label,small,code{font-family:'JetBrains Mono',ui-monospace,monospace}</style><style>nav.menu,nav.menu a,.menu .mi,.menu .reserva{font-family:'Work Sans','Helvetica Neue',Arial,sans-serif}</style><style>nav.menu,nav.menu *,.menu__abre,.menu .mi,.menu .reserva,.menu__abre::before{font-family:'Work Sans','Helvetica Neue',Arial,sans-serif!important}</style><style>nav.menu .mi{color:#0A4235!important}nav.menu .mi:hover,nav.menu .mi:focus-visible,nav.menu .mi[aria-current="page"],nav.menu .reserva:hover,nav.menu .reserva:focus-visible{color:#f5f4ec!important}nav.menu.ampliado .menu__abre:hover{color:#f5f4ec!important}nav.menu.ampliado .menu__abre{color:#0A4235}</style><style>nav.menu .menu__ig{display:inline-flex;align-self:flex-start;margin-top:22px;color:#0A4235;transition:color .2s}nav.menu .menu__ig:hover,nav.menu .menu__ig:focus-visible{color:#f5f4ec}</style><style>nav.menu .menu__abre,nav.menu.ampliado .menu__abre{border-radius:999px}</style><style>@media (max-width:760px){
+nav.menu .menu__abre,nav.menu.ampliado .menu__abre{left:auto!important;right:clamp(12px,2vw,28px)!important;transform:none}
+.logo-fijo{position:fixed;top:clamp(12px,2vw,24px);left:clamp(12px,2vw,28px);z-index:13;display:flex;align-items:center;min-height:44px;padding:0;background:none;border:0;color:#f5f4ec;mix-blend-mode:difference;text-decoration:none;font:800 32px/1 'Work Sans','Work Sans',sans-serif;font-stretch:100%;font-variation-settings:'opsz' 96,'wdth' 100;letter-spacing:-.045em}
+.logo-fijo:hover{color:#E9C2F8}
+.logo-fijo svg{display:block;overflow:visible}.logo-fijo:hover svg path:last-child{transform-box:fill-box;transform-origin:center;transform:rotate(45deg);transition:transform .4s}.logo-fijo path:last-child{transition:transform .4s}
+
+.logo-fijo svg{display:block;overflow:visible}.logo-fijo .lg-o{transform-box:fill-box;transform-origin:center;transition:transform .3s}.logo-fijo:hover .lg-o{transform:scale(1.25)}.logo-fijo small{margin:0 0 0 6px;align-self:flex-end;padding:0 0 6px}
+
+.logo-fijo span{display:inline-block;transition:transform .25s cubic-bezier(.2,.8,.2,1)}.logo-fijo .lg-o{transform:scale(1.12) translateY(1px)}.logo-fijo .lg-x1{transform:rotate(-14deg) translateY(-3px);margin-left:1px}.logo-fijo .lg-x2{transform:rotate(16deg) translateY(2px) scale(1.1)}.logo-fijo small{font:500 12px/1 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;margin:0 0 14px 8px;align-self:flex-start;padding-top:6px}.logo-fijo:hover .lg-x1{transform:rotate(14deg) translateY(2px)}.logo-fijo:hover .lg-x2{transform:rotate(-16deg) translateY(-3px) scale(1.1)}.logo-fijo:hover .lg-o{transform:scale(1.12) rotate(180deg)}
+nav.menu.ampliado .logo-fijo{display:none}
+nav.menu .menu__panel{left:0;right:0;width:100%;max-width:none;transform:translateY(-100%);align-items:center;text-align:center}
+nav.menu.ampliado .menu__panel{transform:none}
+nav.menu .menu__panel .reserva,nav.menu.ampliado .menu__panel .reserva,nav.menu .menu__ig{align-self:center!important}
+nav.menu .menu__panel ul{text-align:center}
+nav.menu .mi{justify-content:center}
+}</style><style>
+nav.menu .menu__panel{background:#0A4235!important;border-left:1px solid rgba(245,244,236,.22)}
+nav.menu .mi{color:#f5f4ec!important}
+nav.menu .mi:hover,nav.menu .mi:focus-visible,nav.menu .mi[aria-current="page"],nav.menu .reserva:hover,nav.menu .reserva:focus-visible{color:#E9C2F8!important}
+nav.menu .reserva,nav.menu.ampliado .reserva{color:#f5f4ec!important}
+nav.menu .menu__ig{color:#f5f4ec!important}
+nav.menu .menu__ig:hover,nav.menu .menu__ig:focus-visible{color:#E9C2F8!important}
+nav.menu.ampliado .menu__abre{color:#f5f4ec!important}
+nav.menu.ampliado .menu__abre:hover{color:#E9C2F8!important;border-color:transparent!important}
+
+@media (min-width:761px){.logo-fijo{display:none}}
+</style><style>/* formula */
+</style></head>
+<body>
+<div id="app">
+<div class="" style="font-family: 'Work Sans', 'Helvetica Neue', Arial, sans-serif; color: #0A4235; background: #f5f4ec; overflow-x: clip">
+
+  <header style="background: #0A4235; color: #f5f4ec">
+    <div aria-hidden="true" style="height: 32px"></div>
+    <div style="max-width: 1280px; margin: 0 auto; padding: clamp(32px, 5vw, 72px) clamp(20px, 4vw, 56px) clamp(56px, 7vw, 96px); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: clamp(32px, 5vw, 72px); align-items: center">
+      <div style="display: flex; flex-direction: column; gap: 24px"><span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; text-transform: uppercase; letter-spacing: .08em">Presencial y online</span><h1 style="margin: 0; font:300 clamp(40px,11vw,56px)/1 'Newsreader', Georgia, serif;letter-spacing:-.03em; letter-spacing: -.045em; color: #f5f4ec">Charlas y talleres</h1><p style="margin: 0; font-size: 15px; line-height: 1.65; max-width: 480px">Charlas y talleres sobre creatividad, desarrollo personal y profesional.</p><a class="btn-claro" href="contacto.html" style="align-self: flex-start; display: inline-flex; align-items: center; min-height: 48px; padding: 0 26px; border-radius: 999px; background: #E9C2F8; color: #0A4235; text-decoration: none; font-size: 14px">Organiza un taller</a></div>
+      <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px"><img class="rv" src="img/9f9fa19f605c6c2e714aa2a9a75b8a4d.jpg" alt="Un taller en grupo alrededor de una mesa" style="width: 100%; aspect-ratio: 3 / 4; object-fit: cover; display: block"><img class="rv" src="img/0fd113e91aeb08cb6dc50cd9d9907455.jpg" alt="Manos trabajando con notas de colores en una sesión" style="width: 100%; aspect-ratio: 3 / 4; object-fit: cover; display: block"><img class="rv" src="img/14e1c4722fd5971752e40ef378dbce7d.jpg" alt="Varias personas dibujando y compartiendo cuadernos" style="width: 100%; aspect-ratio: 3 / 4; object-fit: cover; display: block"></div>
+    </div>
+  </header>
+
+  <section style="background: #f5f4ec; padding: clamp(56px, 7vw, 96px) clamp(20px, 4vw, 56px)"><div style="max-width: 1280px; margin: 0 auto; display: flex; flex-direction: column; gap: 0">
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: clamp(32px, 5vw, 72px); align-items: center">
+      <img class="rv" src="img/de31c25ccc796083c729e6c1f551985d.jpg" alt="Charla ante un grupo" style="width: 100%; aspect-ratio: 3 / 4; object-fit: cover; display: block; box-shadow: 16px 16px 0 #C8D4FA">
+      <div style="display: flex; flex-direction: column; gap: 22px; align-self: center; max-width: 520px">
+        <span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; text-transform: uppercase; letter-spacing: .08em">01 · Contar</span>
+        <h2 style="margin: 0; font:300 clamp(40px,11vw,56px)/1 'Newsreader', Georgia, serif;letter-spacing:-.03em; letter-spacing: -.04em; color: #0A4235"><span style="background: #E9C2F8; padding: 0 .12em; -webkit-box-decoration-break: clone; box-decoration-break: clone">Charlas</span></h2>
+        <p style="margin: 0; font-size: 15px; line-height: 1.65">Para volver a conectar con tu creatividad y con lo que te ilusiona. Más inspiración que ejercicio: el público se va con ganas y con otra mirada sobre lo que quiere crear.</p>
+        <ul style="list-style: none; margin: 0; padding: 0; border-top: 1px solid #0A4235"><li style="padding: 14px 0; border-bottom: 1px solid #0A4235; display: flex; flex-direction: column; gap: 6px"><strong style="font-weight: 500; font-size: 13px; text-transform: uppercase; letter-spacing: .06em">Charlas inspiradoras</strong><span style="font-size: 14px; line-height: 1.55">De 30 a 60 minutos, con imágenes y ejemplos de proyectos reales.</span></li><li style="padding: 14px 0; border-bottom: 1px solid #0A4235; display: flex; flex-direction: column; gap: 6px"><strong style="font-weight: 500; font-size: 13px; text-transform: uppercase; letter-spacing: .06em">Charla + dinámica</strong><span style="font-size: 14px; line-height: 1.55">Una charla corta seguida de un ejercicio para que el público participe.</span></li></ul>
+        <p style="margin: 0; font-size: 14px; line-height: 1.55; background: #F4F1B6; padding: 14px 16px"><span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; text-transform: uppercase; letter-spacing: .08em">Ideal para · </span>festivales, jornadas, escuelas de creatividad y diseño, y eventos de empresa.</p>
+      </div>
+    </div>
+
+    </div></section>
+<section style="background: #f5f4ec; padding: clamp(56px, 7vw, 96px) clamp(20px, 4vw, 56px)"><div style="max-width: 1280px; margin: 0 auto; display: flex; flex-direction: column; gap: 0">
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: clamp(32px, 5vw, 72px); align-items: center">
+      <div style="display: flex; flex-direction: column; gap: 22px; align-self: center; max-width: 520px">
+        <span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; text-transform: uppercase; letter-spacing: .08em">02 · Jugar</span>
+        <h2 style="margin: 0; font:300 clamp(40px,11vw,56px)/1 'Newsreader', Georgia, serif;letter-spacing:-.03em; letter-spacing: -.04em; color: #0A4235"><span style="background: #C8D4FA; padding: 0 .12em; -webkit-box-decoration-break: clone; box-decoration-break: clone">Talleres</span></h2>
+        <p style="margin: 0; font-size: 15px; line-height: 1.65">Aquí sí se trabaja. Talleres prácticos, en grupo pequeño y con mis herramientas, para que cada persona saque algo en claro sobre lo que quiere crear y se vaya con un primer paso.</p>
+        <ul style="list-style: none; margin: 0; padding: 0; border-top: 1px solid #0A4235"><li style="padding: 14px 0; border-bottom: 1px solid #0A4235; display: flex; flex-direction: column; gap: 6px"><strong style="font-weight: 500; font-size: 13px; text-transform: uppercase; letter-spacing: .06em">Volver a jugar</strong><span style="font-size: 14px; line-height: 1.55">Un taller abierto al mes en Madrid, de unas dos horas y media.</span></li><li style="padding: 14px 0; border-bottom: 1px solid #0A4235; display: flex; flex-direction: column; gap: 6px"><strong style="font-weight: 500; font-size: 13px; text-transform: uppercase; letter-spacing: .06em">Te llevas</strong><span style="font-size: 14px; line-height: 1.55">Una idea nueva, los ejercicios hechos y una forma de volver a ellos.</span></li></ul>
+        <p style="margin: 0; font-size: 14px; line-height: 1.55; background: #F4F1B6; padding: 14px 16px"><span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; text-transform: uppercase; letter-spacing: .08em">Ideal para · </span>cualquier persona que quiera volver a disfrutar creando, tenga o no un proyecto.</p>
+      </div>
+      <img class="rv" src="img/09332020832b666ffac268e1d431c379.jpg" alt="Taller práctico en grupo pequeño" style="width: 100%; aspect-ratio: 3 / 4; object-fit: cover; display: block; box-shadow: 16px 16px 0 #C8D4FA">
+    </div>
+
+    </div></section>
+<section style="background: #f5f4ec; padding: clamp(56px, 7vw, 96px) clamp(20px, 4vw, 56px)"><div style="max-width: 1280px; margin: 0 auto; display: flex; flex-direction: column; gap: 0">
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: clamp(32px, 5vw, 72px); align-items: center">
+      <img class="rv" src="img/7742a57dd261de1679c4d72e28f3eea3.jpg" alt="Facilitación al aire libre" style="width: 100%; aspect-ratio: 3 / 4; object-fit: cover; display: block; box-shadow: 16px 16px 0 #C8D4FA">
+      <div style="display: flex; flex-direction: column; gap: 22px; align-self: center; max-width: 520px">
+        <span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; text-transform: uppercase; letter-spacing: .08em">03 · A medida</span>
+        <h2 style="margin: 0; font:300 clamp(40px,11vw,56px)/1 'Newsreader', Georgia, serif;letter-spacing:-.03em; letter-spacing: -.04em; color: #0A4235"><span style="background: #F4F1B6; padding: 0 .12em; -webkit-box-decoration-break: clone; box-decoration-break: clone">A medida</span></h2>
+        <p style="margin: 0; font-size: 15px; line-height: 1.65">Facilitación en grupo diseñada para lo que ese grupo necesita: arrancar un proyecto, idear o pensar en equipo.</p>
+        <ul style="list-style: none; margin: 0; padding: 0; border-top: 1px solid #0A4235"><li style="padding: 14px 0; border-bottom: 1px solid #0A4235; display: flex; flex-direction: column; gap: 6px"><strong style="font-weight: 500; font-size: 13px; text-transform: uppercase; letter-spacing: .06em">Para equipos</strong><span style="font-size: 14px; line-height: 1.55">Sesiones para idear, alinearse o arrancar algo nuevo.</span></li><li style="padding: 14px 0; border-bottom: 1px solid #0A4235; display: flex; flex-direction: column; gap: 6px"><strong style="font-weight: 500; font-size: 13px; text-transform: uppercase; letter-spacing: .06em">Para espacios culturales</strong><span style="font-size: 14px; line-height: 1.55">Talleres abiertos al público, también con código creativo y Arduino.</span></li><li style="padding: 14px 0; border-bottom: 1px solid #0A4235; display: flex; flex-direction: column; gap: 6px"><strong style="font-weight: 500; font-size: 13px; text-transform: uppercase; letter-spacing: .06em">En la naturaleza</strong><span style="font-size: 14px; line-height: 1.55">Jornadas y retiros al aire libre para crear con el cuerpo, las manos y sin pantallas.</span></li></ul>
+        <p style="margin: 0; font-size: 14px; line-height: 1.55; background: #F4F1B6; padding: 14px 16px"><span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; text-transform: uppercase; letter-spacing: .08em">Ideal para · </span>empresas, equipos, escuelas, espacios culturales y retiros.</p>
+      </div>
+    </div>
+    </div></section>
+
+
+  <section style="background: #E9C2F8; padding: clamp(64px, 8vw, 112px) clamp(20px, 4vw, 56px)">
+    <div style="max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: clamp(32px, 5vw, 72px); align-items: end">
+      <h2 style="margin: 0; font:300 clamp(40px,11vw,56px)/1 'Newsreader', Georgia, serif;letter-spacing:-.03em; letter-spacing: -.04em; color: #0A4235">¿Te gustaría organizar un taller?</h2>
+      <div style="display: flex; flex-direction: column; gap: 20px; max-width: 440px; justify-self: end">
+        <p style="margin: 0; font-size: 15px; line-height: 1.65">Cuéntame tu idea y lo diseñamos, a la medida de tu grupo: duración, lugar, número de personas y lo que queréis llevaros.</p>
+        <a class="btn-claro" href="contacto.html" style="align-self: flex-start; display: inline-flex; align-items: center; min-height: 48px; padding: 0 26px; border-radius: 999px; background: #0A4235; color: #f5f4ec; text-decoration: none; font-size: 14px">Cuéntame tu idea</a>
+      </div>
+    </div>
+  </section>
+  <footer aria-label="Contacto" style="background: #0A4235; color: #f5f4ec; padding: clamp(56px, 6vw, 88px) clamp(20px, 4vw, 56px) 32px">
+    <div style="max-width: 1280px; margin: 0 auto; display: flex; flex-direction: column; gap: clamp(48px, 6vw, 72px)">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 32px 40px; align-items: start; padding-right: clamp(0px, 12vw, 180px)">
+        <div><span style="display: block; margin-bottom: 10px; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: #E9C2F8">Escríbeme</span><p style="margin: 0; font-size: 15px; line-height: 1.5"><a href="mailto:hola@martaroxx.com" style="color: inherit; text-decoration: none; white-space: nowrap">{ hola@martaroxx.com }</a></p></div>
+        <div><span style="display: block; margin-bottom: 10px; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: #E9C2F8">Sígueme</span><p style="margin: 0; font-size: 15px; line-height: 1.5"><a href="#" style="color: inherit; text-decoration: none; white-space: nowrap">{ Instagram }</a> <a href="#" style="color: inherit; text-decoration: none; white-space: nowrap">{ LinkedIn }</a></p></div>
+        <div>
+          <span style="display: block; margin-bottom: 10px; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: #E9C2F8">Newsletter</span>
+          <p style="margin: 0; font-size: 15px; line-height: 1.5">Cada quince días, procesos e ideas.</p>
+          <form aria-label="Suscripción a la newsletter" style="margin-top: 14px">
+            <label for="pie-email" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap">Tu email</label>
+            <div style="display: flex; border: 1px solid #f5f4ec">
+              <input id="pie-email" type="email" autocomplete="email" placeholder="nombre@email.com" style="flex: 1; min-width: 0; background: transparent; border: 0; color: #f5f4ec; padding: 12px 14px; font: 16px/1.2 'JetBrains Mono', ui-monospace, monospace">
+              <button class="btn-claro" type="button" style="flex: none; min-height: 44px; border: 0; border-left: 1px solid #f5f4ec; background: #E9C2F8; color: #0A4235; padding: 0 16px; font: 12px/1 'JetBrains Mono', ui-monospace, monospace; text-transform: uppercase; letter-spacing: .07em; cursor: pointer">{ Suscríbete }</button>
+            </div>
+          </form>
+        </div>
+      </div>
+      <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; padding-right: clamp(0px, 12vw, 180px); font: 12px/1.35 'JetBrains Mono', ui-monospace, monospace; text-transform: uppercase; letter-spacing: .07em">
+        <span>© 2026 Marta Roxx</span>
+      </div>
+    </div>
+  </footer>
+
+  <nav class="menu " aria-label="Menú">
+    <a class="logo-fijo" href="index.html" aria-label="Roxx studio, inicio" style="font:600 clamp(24px,2.4vw,32px)/1 'Work Sans','Helvetica Neue',Arial,sans-serif;letter-spacing:-.04em;white-space:nowrap"><svg viewBox="150 200 560 250" aria-hidden="true"><g fill="currentColor" style="font-family:'Work Sans',sans-serif;font-weight:500;font-size:125px"><text x="150" y="296" textLength="304" lengthAdjust="spacingAndGlyphs">Roxx</text><text transform="rotate(180)" x="-620" y="-350" textLength="470" lengthAdjust="spacingAndGlyphs">studio *</text></g><path d="M474 253H640C676 253 705 282 705 318C705 354 676 383 640 383" fill="none" stroke="currentColor" stroke-width="1.3" vector-effect="non-scaling-stroke"></path></svg></a>
+    <button class="menu__abre" type="button" aria-expanded="false" aria-label="Menú"><svg class="m-cerrado" viewBox="0 -16 104 60" aria-hidden="true"><text x="104" y="20" text-anchor="end" fill="currentColor" style="font-family:'Work Sans',sans-serif;font-weight:500;font-size:23px">Menú +</text></svg><svg class="m-abierto" viewBox="0 -16 104 60" aria-hidden="true"><text x="104" y="20" text-anchor="end" fill="currentColor" style="font-family:'Work Sans',sans-serif;font-weight:500;font-size:23px">Cerrar ×</text></svg></button>
+    <div class="menu__panel">
+    <ul>
+      <li><a class="mi" href="index.html" style="--dot: #F4F1B6">Inicio</a></li>
+      <li><a class="mi" href="servicios.html" style="--dot: #E9C2F8">Servicios</a></li>
+      <li><a class="mi" href="proyectos.html" style="--dot: #F4F1B6">Proyectos</a></li>
+      <li><a class="mi" href="talleres.html" style="--dot: #B4E5E1" aria-current="page">Talleres</a></li>
+      <li><a class="mi" href="sobre-mi.html" style="--dot: #E9C2F8">Sobre mí</a></li>
+      <li><a class="mi" href="contacto.html" style="--dot: #B4E5E1">Contacto</a></li>
+    </ul>
+    <a class="reserva" href="contacto.html">¿Hablamos? :)</a>
+    <a class="menu__ig" href="https://www.instagram.com/bymartaroxx/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.2"></rect><circle cx="12" cy="12" r="4.2"></circle><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"></circle></svg></a>
+    </div>
+  </nav>
+  <div class="cursor " style="--n: 0" aria-hidden="true"><span></span></div>
+</div>
+</div>
+<template id="tpl">
+<div class="{{raizClase}}" style="font-family: 'Work Sans', 'Helvetica Neue', Arial, sans-serif; color: #0A4235; background: #f5f4ec; overflow-x: clip">
+
+  <header style="background: #0A4235; color: #f5f4ec">
+    <div aria-hidden="true" style="height: 32px"></div>
+    <div style="max-width: 1280px; margin: 0 auto; padding: clamp(32px, 5vw, 72px) clamp(20px, 4vw, 56px) clamp(56px, 7vw, 96px); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: clamp(32px, 5vw, 72px); align-items: center">
+      <div style="display: flex; flex-direction: column; gap: 24px"><span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; text-transform: uppercase; letter-spacing: .08em">Presencial y online</span><h1 style="margin: 0; font:300 clamp(40px,11vw,56px)/1 'Newsreader', Georgia, serif;letter-spacing:-.03em; letter-spacing: -.045em; color: #f5f4ec">Charlas y talleres</h1><p style="margin: 0; font-size: 15px; line-height: 1.65; max-width: 480px">Charlas y talleres sobre creatividad, desarrollo personal y profesional.</p><a class="btn-claro" href="contacto.html" style="align-self: flex-start; display: inline-flex; align-items: center; min-height: 48px; padding: 0 26px; border-radius: 999px; background: #E9C2F8; color: #0A4235; text-decoration: none; font-size: 14px">Organiza un taller</a></div>
+      <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px"><img class="rv" src="img/9f9fa19f605c6c2e714aa2a9a75b8a4d.jpg" alt="Un taller en grupo alrededor de una mesa" style="width: 100%; aspect-ratio: 3 / 4; object-fit: cover; display: block"><img class="rv" src="img/0fd113e91aeb08cb6dc50cd9d9907455.jpg" alt="Manos trabajando con notas de colores en una sesión" style="width: 100%; aspect-ratio: 3 / 4; object-fit: cover; display: block"><img class="rv" src="img/14e1c4722fd5971752e40ef378dbce7d.jpg" alt="Varias personas dibujando y compartiendo cuadernos" style="width: 100%; aspect-ratio: 3 / 4; object-fit: cover; display: block"></div>
+    </div>
+  </header>
+
+  <section style="background: #f5f4ec; padding: clamp(56px, 7vw, 96px) clamp(20px, 4vw, 56px)"><div style="max-width: 1280px; margin: 0 auto; display: flex; flex-direction: column; gap: 0">
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: clamp(32px, 5vw, 72px); align-items: center">
+      <img class="rv" src="img/de31c25ccc796083c729e6c1f551985d.jpg" alt="Charla ante un grupo" style="width: 100%; aspect-ratio: 3 / 4; object-fit: cover; display: block; box-shadow: 16px 16px 0 #C8D4FA">
+      <div style="display: flex; flex-direction: column; gap: 22px; align-self: center; max-width: 520px">
+        <span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; text-transform: uppercase; letter-spacing: .08em">01 · Contar</span>
+        <h2 style="margin: 0; font:300 clamp(40px,11vw,56px)/1 'Newsreader', Georgia, serif;letter-spacing:-.03em; letter-spacing: -.04em; color: #0A4235"><span style="background: #E9C2F8; padding: 0 .12em; -webkit-box-decoration-break: clone; box-decoration-break: clone">Charlas</span></h2>
+        <p style="margin: 0; font-size: 15px; line-height: 1.65">Para volver a conectar con tu creatividad y con lo que te ilusiona. Más inspiración que ejercicio: el público se va con ganas y con otra mirada sobre lo que quiere crear.</p>
+        <ul style="list-style: none; margin: 0; padding: 0; border-top: 1px solid #0A4235"><li style="padding: 14px 0; border-bottom: 1px solid #0A4235; display: flex; flex-direction: column; gap: 6px"><strong style="font-weight: 500; font-size: 13px; text-transform: uppercase; letter-spacing: .06em">Charlas inspiradoras</strong><span style="font-size: 14px; line-height: 1.55">De 30 a 60 minutos, con imágenes y ejemplos de proyectos reales.</span></li><li style="padding: 14px 0; border-bottom: 1px solid #0A4235; display: flex; flex-direction: column; gap: 6px"><strong style="font-weight: 500; font-size: 13px; text-transform: uppercase; letter-spacing: .06em">Charla + dinámica</strong><span style="font-size: 14px; line-height: 1.55">Una charla corta seguida de un ejercicio para que el público participe.</span></li></ul>
+        <p style="margin: 0; font-size: 14px; line-height: 1.55; background: #F4F1B6; padding: 14px 16px"><span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; text-transform: uppercase; letter-spacing: .08em">Ideal para · </span>festivales, jornadas, escuelas de creatividad y diseño, y eventos de empresa.</p>
+      </div>
+    </div>
+
+    </div></section>
+<section style="background: #f5f4ec; padding: clamp(56px, 7vw, 96px) clamp(20px, 4vw, 56px)"><div style="max-width: 1280px; margin: 0 auto; display: flex; flex-direction: column; gap: 0">
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: clamp(32px, 5vw, 72px); align-items: center">
+      <div style="display: flex; flex-direction: column; gap: 22px; align-self: center; max-width: 520px">
+        <span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; text-transform: uppercase; letter-spacing: .08em">02 · Jugar</span>
+        <h2 style="margin: 0; font:300 clamp(40px,11vw,56px)/1 'Newsreader', Georgia, serif;letter-spacing:-.03em; letter-spacing: -.04em; color: #0A4235"><span style="background: #C8D4FA; padding: 0 .12em; -webkit-box-decoration-break: clone; box-decoration-break: clone">Talleres</span></h2>
+        <p style="margin: 0; font-size: 15px; line-height: 1.65">Aquí sí se trabaja. Talleres prácticos, en grupo pequeño y con mis herramientas, para que cada persona saque algo en claro sobre lo que quiere crear y se vaya con un primer paso.</p>
+        <ul style="list-style: none; margin: 0; padding: 0; border-top: 1px solid #0A4235"><li style="padding: 14px 0; border-bottom: 1px solid #0A4235; display: flex; flex-direction: column; gap: 6px"><strong style="font-weight: 500; font-size: 13px; text-transform: uppercase; letter-spacing: .06em">Volver a jugar</strong><span style="font-size: 14px; line-height: 1.55">Un taller abierto al mes en Madrid, de unas dos horas y media.</span></li><li style="padding: 14px 0; border-bottom: 1px solid #0A4235; display: flex; flex-direction: column; gap: 6px"><strong style="font-weight: 500; font-size: 13px; text-transform: uppercase; letter-spacing: .06em">Te llevas</strong><span style="font-size: 14px; line-height: 1.55">Una idea nueva, los ejercicios hechos y una forma de volver a ellos.</span></li></ul>
+        <p style="margin: 0; font-size: 14px; line-height: 1.55; background: #F4F1B6; padding: 14px 16px"><span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; text-transform: uppercase; letter-spacing: .08em">Ideal para · </span>cualquier persona que quiera volver a disfrutar creando, tenga o no un proyecto.</p>
+      </div>
+      <img class="rv" src="img/09332020832b666ffac268e1d431c379.jpg" alt="Taller práctico en grupo pequeño" style="width: 100%; aspect-ratio: 3 / 4; object-fit: cover; display: block; box-shadow: 16px 16px 0 #C8D4FA">
+    </div>
+
+    </div></section>
+<section style="background: #f5f4ec; padding: clamp(56px, 7vw, 96px) clamp(20px, 4vw, 56px)"><div style="max-width: 1280px; margin: 0 auto; display: flex; flex-direction: column; gap: 0">
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: clamp(32px, 5vw, 72px); align-items: center">
+      <img class="rv" src="img/7742a57dd261de1679c4d72e28f3eea3.jpg" alt="Facilitación al aire libre" style="width: 100%; aspect-ratio: 3 / 4; object-fit: cover; display: block; box-shadow: 16px 16px 0 #C8D4FA">
+      <div style="display: flex; flex-direction: column; gap: 22px; align-self: center; max-width: 520px">
+        <span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; text-transform: uppercase; letter-spacing: .08em">03 · A medida</span>
+        <h2 style="margin: 0; font:300 clamp(40px,11vw,56px)/1 'Newsreader', Georgia, serif;letter-spacing:-.03em; letter-spacing: -.04em; color: #0A4235"><span style="background: #F4F1B6; padding: 0 .12em; -webkit-box-decoration-break: clone; box-decoration-break: clone">A medida</span></h2>
+        <p style="margin: 0; font-size: 15px; line-height: 1.65">Facilitación en grupo diseñada para lo que ese grupo necesita: arrancar un proyecto, idear o pensar en equipo.</p>
+        <ul style="list-style: none; margin: 0; padding: 0; border-top: 1px solid #0A4235"><li style="padding: 14px 0; border-bottom: 1px solid #0A4235; display: flex; flex-direction: column; gap: 6px"><strong style="font-weight: 500; font-size: 13px; text-transform: uppercase; letter-spacing: .06em">Para equipos</strong><span style="font-size: 14px; line-height: 1.55">Sesiones para idear, alinearse o arrancar algo nuevo.</span></li><li style="padding: 14px 0; border-bottom: 1px solid #0A4235; display: flex; flex-direction: column; gap: 6px"><strong style="font-weight: 500; font-size: 13px; text-transform: uppercase; letter-spacing: .06em">Para espacios culturales</strong><span style="font-size: 14px; line-height: 1.55">Talleres abiertos al público, también con código creativo y Arduino.</span></li><li style="padding: 14px 0; border-bottom: 1px solid #0A4235; display: flex; flex-direction: column; gap: 6px"><strong style="font-weight: 500; font-size: 13px; text-transform: uppercase; letter-spacing: .06em">En la naturaleza</strong><span style="font-size: 14px; line-height: 1.55">Jornadas y retiros al aire libre para crear con el cuerpo, las manos y sin pantallas.</span></li></ul>
+        <p style="margin: 0; font-size: 14px; line-height: 1.55; background: #F4F1B6; padding: 14px 16px"><span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; text-transform: uppercase; letter-spacing: .08em">Ideal para · </span>empresas, equipos, escuelas, espacios culturales y retiros.</p>
+      </div>
+    </div>
+    </div></section>
+
+
+  <section style="background: #E9C2F8; padding: clamp(64px, 8vw, 112px) clamp(20px, 4vw, 56px)">
+    <div style="max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: clamp(32px, 5vw, 72px); align-items: end">
+      <h2 style="margin: 0; font:300 clamp(40px,11vw,56px)/1 'Newsreader', Georgia, serif;letter-spacing:-.03em; letter-spacing: -.04em; color: #0A4235">¿Te gustaría organizar un taller?</h2>
+      <div style="display: flex; flex-direction: column; gap: 20px; max-width: 440px; justify-self: end">
+        <p style="margin: 0; font-size: 15px; line-height: 1.65">Cuéntame tu idea y lo diseñamos, a la medida de tu grupo: duración, lugar, número de personas y lo que queréis llevaros.</p>
+        <a class="btn-claro" href="contacto.html" style="align-self: flex-start; display: inline-flex; align-items: center; min-height: 48px; padding: 0 26px; border-radius: 999px; background: #0A4235; color: #f5f4ec; text-decoration: none; font-size: 14px">Cuéntame tu idea</a>
+      </div>
+    </div>
+  </section>
+  <footer aria-label="Contacto" style="background: #0A4235; color: #f5f4ec; padding: clamp(56px, 6vw, 88px) clamp(20px, 4vw, 56px) 32px">
+    <div style="max-width: 1280px; margin: 0 auto; display: flex; flex-direction: column; gap: clamp(48px, 6vw, 72px)">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 32px 40px; align-items: start; padding-right: clamp(0px, 12vw, 180px)">
+        <div><span style="display: block; margin-bottom: 10px; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: #E9C2F8">Escríbeme</span><p style="margin: 0; font-size: 15px; line-height: 1.5"><a href="mailto:hola@martaroxx.com" style="color: inherit; text-decoration: none; white-space: nowrap">{ hola@martaroxx.com }</a></p></div>
+        <div><span style="display: block; margin-bottom: 10px; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: #E9C2F8">Sígueme</span><p style="margin: 0; font-size: 15px; line-height: 1.5"><a href="#" style="color: inherit; text-decoration: none; white-space: nowrap">{ Instagram }</a> <a href="#" style="color: inherit; text-decoration: none; white-space: nowrap">{ LinkedIn }</a></p></div>
+        <div>
+          <span style="display: block; margin-bottom: 10px; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: #E9C2F8">Newsletter</span>
+          <p style="margin: 0; font-size: 15px; line-height: 1.5">Cada quince días, procesos e ideas.</p>
+          <form aria-label="Suscripción a la newsletter" style="margin-top: 14px">
+            <label for="pie-email" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap">Tu email</label>
+            <div style="display: flex; border: 1px solid #f5f4ec">
+              <input id="pie-email" type="email" autocomplete="email" placeholder="nombre@email.com" style="flex: 1; min-width: 0; background: transparent; border: 0; color: #f5f4ec; padding: 12px 14px; font: 16px/1.2 'JetBrains Mono', ui-monospace, monospace">
+              <button class="btn-claro" type="button" style="flex: none; min-height: 44px; border: 0; border-left: 1px solid #f5f4ec; background: #E9C2F8; color: #0A4235; padding: 0 16px; font: 12px/1 'JetBrains Mono', ui-monospace, monospace; text-transform: uppercase; letter-spacing: .07em; cursor: pointer">{ Suscríbete }</button>
+            </div>
+          </form>
+        </div>
+      </div>
+      <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; padding-right: clamp(0px, 12vw, 180px); font: 12px/1.35 'JetBrains Mono', ui-monospace, monospace; text-transform: uppercase; letter-spacing: .07em">
+        <span>© 2026 Marta Roxx</span>
+      </div>
+    </div>
+  </footer>
+
+  <nav class="menu {{menuClase}}" aria-label="Menú">
+    <a class="logo-fijo" href="index.html" aria-label="Roxx studio, inicio" style="font:600 clamp(24px,2.4vw,32px)/1 'Work Sans','Helvetica Neue',Arial,sans-serif;letter-spacing:-.04em;white-space:nowrap"><svg viewBox="150 200 560 250" aria-hidden="true"><g fill="currentColor" style="font-family:'Work Sans',sans-serif;font-weight:500;font-size:125px"><text x="150" y="296" textLength="304" lengthAdjust="spacingAndGlyphs">Roxx</text><text transform="rotate(180)" x="-620" y="-350" textLength="470" lengthAdjust="spacingAndGlyphs">studio *</text></g><path d="M474 253H640C676 253 705 282 705 318C705 354 676 383 640 383" fill="none" stroke="currentColor" stroke-width="1.3" vector-effect="non-scaling-stroke"/></svg></a>
+    <button class="menu__abre" type="button" aria-expanded="{{menuAbierto}}" onClick="{{alternarMenu}}" aria-label="Menú"><svg class="m-cerrado" viewBox="0 -16 104 60" aria-hidden="true"><text x="104" y="20" text-anchor="end" fill="currentColor" style="font-family:'Work Sans',sans-serif;font-weight:500;font-size:23px">Menú +</text></svg><svg class="m-abierto" viewBox="0 -16 104 60" aria-hidden="true"><text x="104" y="20" text-anchor="end" fill="currentColor" style="font-family:'Work Sans',sans-serif;font-weight:500;font-size:23px">Cerrar ×</text></svg></button>
+    <div class="menu__panel">
+    <ul>
+      <li><a class="mi" href="index.html" style="--dot: #F4F1B6">Inicio</a></li>
+      <li><a class="mi" href="servicios.html" style="--dot: #E9C2F8">Servicios</a></li>
+      <li><a class="mi" href="proyectos.html" style="--dot: #F4F1B6">Proyectos</a></li>
+      <li><a class="mi" href="talleres.html" style="--dot: #B4E5E1" aria-current="page">Talleres</a></li>
+      <li><a class="mi" href="sobre-mi.html" style="--dot: #E9C2F8">Sobre mí</a></li>
+      <li><a class="mi" href="contacto.html" style="--dot: #B4E5E1">Contacto</a></li>
+    </ul>
+    <a class="reserva" href="contacto.html">¿Hablamos? :)</a>
+    <a class="menu__ig" href="https://www.instagram.com/bymartaroxx/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.2"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg></a>
+    </div>
+  </nav>
+  <div class="cursor {{cursorClase}}" style="--n: {{cursorN}}" ref="{{cursorRef}}" aria-hidden="true"><span>{{cursorTexto}}</span></div>
+</div>
+</template>
+<script src="dc-lite.js"></script>
+<script>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.state || {};
+    const abierto = !!st.menu;
+    const cw = st.cw || '';
+    if (!this._ref) this._ref = (el) => { this.cur = el; };
+    if (!this._cref) this._cref = (el) => { this.btnCerrar = el; };
+    return {
+      cerrarRef: this._cref,
+      cerrar: () => this.setState({ modal: null }),
+      cerrarFondo: (e) => { if (e.target === e.currentTarget) this.setState({ modal: null }); },
+      teclaModal: (e) => { if (e.key === 'Escape') this.setState({ modal: null }); },
+      raizClase: st.cursorOn ? 'con-cursor' : '',
+      cursorRef: this._ref,
+      cursorClase: cw ? 'grande' : '',
+      cursorTexto: cw ? '{ ' + cw + ' }' : '',
+      cursorN: cw ? cw.length + 4 : 0,
+      menuAbierto: abierto ? 'true' : 'false',
+      menuClase: abierto ? 'ampliado' : '',
+      alternarMenu: () => this.setState({ menu: !abierto })
+    };
+  }
+  componentDidMount() {
+    this._sc = (e) => {
+      const t = e && e.target;
+      const y = (t && t.nodeType === 1 && t.scrollTop) || window.scrollY || (document.documentElement && document.documentElement.scrollTop) || 0;
+      const a = y > 60;
+      if (a !== !!(this.state && this.state.scrolled)) this.setState({ scrolled: a });
+      if (this.alScroll) this.alScroll();
+    };
+    document.addEventListener('scroll', this._sc, { capture: true, passive: true });
+    window.addEventListener('resize', this._sc, { passive: true });
+    if (this.iniciar) this.iniciar();
+    this._sc();
+    if (!window.matchMedia || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    this.setState({ cursorOn: true });
+    this._mv = (e) => {
+      const el = this.cur; if (!el) return;
+      el.style.left = e.clientX + 'px'; el.style.top = e.clientY + 'px';
+      const n = e.target && e.target.closest ? e.target.closest('a,button,img.rv,input,textarea,select,label') : null;
+      let w = '', ocultar = false;
+      if (n) {
+        if (/^(INPUT|TEXTAREA|SELECT|LABEL)$/.test(n.tagName)) ocultar = true;
+        else if (n.getAttribute('data-cur')) w = n.getAttribute('data-cur');
+        else if (n.tagName === 'IMG') w = 'ver';
+        else if ((n.getAttribute('href') || '').indexOf('contacto') === 0) w = 'escribir';
+        else if (n.tagName === 'BUTTON') w = 'pulsar';
+        else w = 'ir';
+      }
+      el.style.opacity = ocultar ? '0' : '1';
+      if (w !== ((this.state && this.state.cw) || '')) this.setState({ cw: w });
+    };
+    this._out = () => { if (this.cur) this.cur.style.opacity = '0'; };
+    document.addEventListener('pointermove', this._mv, { passive: true });
+    document.documentElement.addEventListener('mouseleave', this._out);
+  }
+  componentDidUpdate(pp, ps) {
+    const antes = !!ps && ps.modal != null, ahora = !!this.state && this.state.modal != null;
+    if (ahora && !antes) { this._foco = document.activeElement; document.body.style.overflow = 'hidden'; }
+    if (ahora && this.btnCerrar && (!antes || ps.modal !== this.state.modal)) this.btnCerrar.focus();
+    if (antes && !ahora) { document.body.style.overflow = ''; if (this._foco && this._foco.focus) this._foco.focus(); }
+  }
+  componentWillUnmount() {
+    document.body.style.overflow = '';
+    document.removeEventListener('scroll', this._sc, { capture: true });
+    window.removeEventListener('resize', this._sc);
+    if (!this._mv) return;
+    document.removeEventListener('pointermove', this._mv);
+    document.documentElement.removeEventListener('mouseleave', this._out);
+  }
+}
+DC.mount(Component);
+</script>
+<script>
+document.addEventListener('click',function(e){
+  if(e.target.matches&&e.target.matches('nav.menu.ampliado'))e.target.querySelector('.menu__abre').click();
+});
+document.addEventListener('keydown',function(e){
+  var m=e.key==='Escape'&&document.querySelector('nav.menu.ampliado .menu__abre');
+  if(m){m.click();m.focus();}
+});
+</script><script>/* tono-cursor */
+document.addEventListener('pointermove',function(e){
+  var c=document.querySelector('.cursor'),n=e.target,o=false;if(!c)return;
+  if(n.tagName==='IMG')o=true;
+  else for(;n&&n.nodeType===1;n=n.parentElement){
+    var m=getComputedStyle(n).backgroundColor.match(/[\d.]+/g);
+    if(m&&(m.length<4||+m[3]>.5)){o=.299*m[0]+.587*m[1]+.114*m[2]<110;break}
+  }
+  c.setAttribute('data-tono',o?'oscuro':'claro');
+},{passive:true});
+</script><style>.logo-fijo{mix-blend-mode:normal!important;color:#F5F4EC}.logo-fijo.en-claro{color:#0A4235}</style>
+<script>/* tono-logo */
+(function(){function t(){document.querySelectorAll('.logo-fijo,.menu__abre').forEach(u)}function u(l){var r=l.getBoundingClientRect();if(!r.width)return;
+var els=document.elementsFromPoint(r.left+r.width/2,r.top+r.height/2),claro=true;
+for(var i=0;i<els.length;i++){var n=els[i];if(n===l||l.contains(n)||n.closest('.cursor,nav.menu'))continue;
+var m=getComputedStyle(n).backgroundColor.match(/[\d.]+/g);
+if(m&&(m.length<4||+m[3]>.5)){claro=.299*m[0]+.587*m[1]+.114*m[2]>110;break}}
+l.classList.toggle('en-claro',claro)}
+addEventListener('click',function(){setTimeout(t,60)});addEventListener('scroll',t,{passive:true,capture:true});addEventListener('resize',t);addEventListener('load',t);setTimeout(t,300)})();
+</script><style>/* logo-esquina */
+a.logo-fijo{display:block!important;position:fixed!important;top:calc(46px - clamp(68px,7vw,92px)*.12)!important;left:22px!important;z-index:13;width:clamp(68px,7vw,92px);min-height:0!important;padding:0!important;line-height:0!important;mix-blend-mode:normal!important;text-decoration:none!important}
+a.logo-fijo svg{width:100%;height:auto;display:block;transform:none!important}
+@media (max-width:760px){nav.menu.ampliado a.logo-fijo{display:none!important}.hero-etq{top:104px!important}}
+@media (min-width:761px){.hero-etq{left:180px!important;right:180px!important;text-align:center}}
+header>div:first-child{height:clamp(76px,7.5vw,104px)!important}
+@media (max-width:760px){a.logo-fijo{width:60px!important;top:27px!important;left:6px!important}}
+/* menu-esquina */
+nav.menu button.menu__abre.menu__abre.menu__abre{display:block!important;position:fixed!important;top:calc(46px - clamp(68px,7vw,92px)*.12)!important;right:22px!important;left:auto!important;width:clamp(68px,7vw,92px)!important;min-height:0!important;padding:0!important;border:0!important;border-radius:0!important;background:none!important;color:#F5F4EC!important;line-height:0!important;text-decoration:none!important;transform:none!important}
+nav.menu button.menu__abre.menu__abre.menu__abre.en-claro{color:#0A4235!important}
+nav.menu button.menu__abre.menu__abre.menu__abre::before{content:none!important}
+nav.menu button.menu__abre.menu__abre.menu__abre svg{width:100%;height:auto;display:block;overflow:visible}
+nav.menu button.menu__abre.menu__abre.menu__abre .m-abierto{display:none}
+nav.menu.ampliado button.menu__abre.menu__abre.menu__abre{color:#F5F4EC!important}
+nav.menu.ampliado button.menu__abre .m-abierto{display:block!important}
+nav.menu.ampliado button.menu__abre .m-cerrado{display:none!important}
+@media (max-width:760px){nav.menu button.menu__abre.menu__abre.menu__abre{width:60px!important;top:27px!important;right:6px!important}}
+</style><style>/* tipografia */
+.btn,.btn-claro,.mbtn,#app button:not(.menu__abre),#app input,#app select,#app textarea{font-family:'Work Sans','Helvetica Neue',Arial,sans-serif!important}
+</style><style>/* sin-subrayado */ a,a:hover,a:focus,a *{text-decoration:none!important} p a,li p a{font-weight:600}</style>
+<style>/* logo-curva */
+a.logo-fijo{width:clamp(120px,11vw,148px)!important;top:24px!important}
+a.logo-fijo svg{overflow:visible}
+@media (max-width:760px){a.logo-fijo{width:100px!important;top:18px!important;left:14px!important}}
+nav.menu button.menu__abre.menu__abre.menu__abre{width:clamp(87px,7.97vw,107px)!important;top:calc(24px - clamp(120px,11vw,148px)*.0163)!important}
+@media (max-width:760px){nav.menu button.menu__abre.menu__abre.menu__abre{width:72.5px!important;top:16.4px!important;right:14px!important}}
+nav.menu button.menu__abre.menu__abre.menu__abre{top:calc(24px - clamp(120px,11vw,148px)*.0163 - clamp(87px,7.97vw,107px)*.1538)!important}
+@media (max-width:760px){nav.menu button.menu__abre.menu__abre.menu__abre{top:5.2px!important}}</style>
+<style>/* franja-nav */
+.franja-nav{position:fixed;left:0;right:0;top:0;height:calc(clamp(120px,11vw,148px)*.436 + 72px);z-index:12;pointer-events:none;opacity:0;transition:opacity .25s,background-color .25s;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);-webkit-mask-image:linear-gradient(to bottom,#000 35%,rgba(0,0,0,.7) 62%,transparent);mask-image:linear-gradient(to bottom,#000 35%,rgba(0,0,0,.7) 62%,transparent)}
+.franja-nav.ver{opacity:1}
+@media (max-width:760px){.franja-nav{height:108px}}</style>
+<script>/* franja-nav */
+(function(){var b=document.createElement('div');b.className='franja-nav';b.setAttribute('aria-hidden','true');document.body.appendChild(b);
+function t(){var y=window.scrollY||document.documentElement.scrollTop||document.body.scrollTop||0;
+var abierto=document.querySelector('nav.menu.ampliado');if(y<40||abierto){b.classList.remove('ver');return}
+var els=document.elementsFromPoint(innerWidth/2,b.offsetHeight/2),c=null;
+for(var i=0;i<els.length&&!c;i++){var n=els[i];if(n.closest('.cursor,nav.menu'))continue;
+var s=n.closest('section,header,footer')||n;var m=getComputedStyle(s).backgroundColor.match(/[\d.]+/g);
+if(m&&(m.length<4||+m[3]>.5))c=m}
+if(!c)c=[245,244,236];
+b.style.backgroundColor='rgba('+c[0]+','+c[1]+','+c[2]+',.94)';b.classList.add('ver');
+var claro=.299*c[0]+.587*c[1]+.114*c[2]>110;
+document.querySelectorAll('.logo-fijo,.menu__abre').forEach(function(l){l.classList.toggle('en-claro',claro)})}
+addEventListener('click',function(){setTimeout(t,80)});addEventListener('scroll',t,{passive:true,capture:true});addEventListener('resize',t);addEventListener('load',t);setTimeout(t,320)})();
+</script>
+<style>/* logo-compacto */
+a.logo-fijo{width:clamp(86px,7.9vw,106px)!important}
+.franja-nav{height:calc(clamp(86px,7.9vw,106px)*.42 + 72px)!important}
+@media (max-width:760px){a.logo-fijo{width:72px!important}.franja-nav{height:92px!important}}</style>
+<style>/* punto-rosa */ .cursor,.cursor[data-tono="oscuro"]{background:#E9C2F8!important;border:1px solid #0A4235!important} .cursor.grande,.cursor.grande[data-tono="oscuro"]{background:rgba(233,194,248,.6)!important}</style></body>
+</html>
