@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>marta roxx · contacto</title>
-<style>@font-face{font-family:'Work Sans';src:url(fonts/work-sans.woff2) format('woff2');font-weight:100 900;font-display:swap}@font-face{font-family:'Newsreader';src:url(fonts/fraunces.woff2) format('woff2');font-weight:200 800;font-display:swap}@font-face{font-family:'Bricolage Grotesque';src:url(fonts/bricolage.woff2) format('woff2');font-weight:200 800;font-display:swap}@font-face{font-family:'JetBrains Mono';src:url(fonts/jb-400.woff2) format('woff2');font-weight:400;font-display:swap}@font-face{font-family:'JetBrains Mono';src:url(fonts/jb-500.woff2) format('woff2');font-weight:500 700;font-display:swap}.logo-fijo svg{transition:transform .6s cubic-bezier(.2,.8,.2,1)}.logo-fijo:hover svg{transform:rotate(45deg)}</style>
+<style>@font-face{font-family:'Work Sans';src:url(fonts/work-sans.woff2) format('woff2');font-weight:100 900;font-display:swap}@font-face{font-family:'Newsreader';src:url(fonts/fraunces.woff2) format('woff2');font-weight:300;font-display:swap}@font-face{font-family:'Bricolage Grotesque';src:url(fonts/bricolage.woff2) format('woff2');font-weight:200 800;font-display:swap}@font-face{font-family:'JetBrains Mono';src:url(fonts/jb-400.woff2) format('woff2');font-weight:400;font-display:swap}@font-face{font-family:'JetBrains Mono';src:url(fonts/jb-500.woff2) format('woff2');font-weight:500 700;font-display:swap}.logo-fijo svg{transition:transform .6s cubic-bezier(.2,.8,.2,1)}.logo-fijo:hover svg{transform:rotate(45deg)}</style>
 <style>
 body{margin:0;background:#f5f4ec}
 a{color:#0A4235}a:hover{color:#C8D4FA}
@@ -414,5 +414,6 @@ var v=function(id){var el=document.getElementById(id);return el?el.value.trim():
 var cuerpo="Nombre: "+v("c-nombre")+"\nEmail: "+v("c-email")+"\nMe interesa: "+v("c-tema")+"\n\n"+v("c-msg");
 location.href="mailto:hola@martaroxx.com?subject="+encodeURIComponent("Contacto web · "+v("c-nombre"))+"&body="+encodeURIComponent(cuerpo)});
 </script>
+<style>/* saltos de línea sin palabras colgando */ /* Fraunces siempre light, nunca bold */html{font-synthesis-weight:none}h1,h2{text-wrap:balance}p{text-wrap:pretty}</style>
 </body>
 </html>
