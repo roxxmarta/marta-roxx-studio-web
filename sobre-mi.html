@@ -74,13 +74,6 @@ a{color:#0A4235}a:hover{color:#0A4235}
 .ab-tl li{position:relative;display:grid;grid-template-columns:160px minmax(0,1fr);gap:8px 32px;padding:0 0 34px 40px}
 .ab-tl li::before{content:"";position:absolute;left:0;top:4px;width:13px;height:13px;border-radius:50%;background:var(--c,#E9C2F8);border:1px solid #0A4235}
 @media (max-width:820px){.ab-tl li{grid-template-columns:1fr}}
-.ab-mq{overflow:hidden;border-top:1px solid #0A4235;border-bottom:1px solid #0A4235;background:#E9C2F8}
-.ab-mq__in{display:flex;gap:14px;width:max-content;padding:22px 0;animation:abmq 38s linear infinite}
-.ab-mq span{display:inline-flex;align-items:center;gap:10px;padding:12px 22px;border:1px solid #0A4235;border-radius:999px;background:#f5f4ec;font-size:14px;white-space:nowrap}
-@keyframes abmq{to{transform:translateX(-50%)}}
-@media (prefers-reduced-motion:reduce){.ab-mq__in{animation:none}}
-.ruleta{width:min(360px,80vw);aspect-ratio:1;transition:transform 1.6s cubic-bezier(.15,.85,.2,1)}
-@media (prefers-reduced-motion:reduce){.ruleta{transition:none}}
 
 nav.menu,nav.menu.ampliado{position:static;background:none;border:0;min-width:0;transition:none}
 nav.menu .menu__abre,nav.menu.ampliado .menu__abre{display:flex;gap:10px;position:fixed;top:clamp(12px,2vw,24px);right:clamp(12px,2vw,28px);z-index:13;width:auto;min-height:44px;padding:0 16px;background:#f5f4ec;border:1px solid #0A4235;color:#0A4235;font-size:0;text-transform:none}
@@ -156,7 +149,7 @@ nav.menu.ampliado .menu__abre:hover{color:#E9C2F8!important;border-color:transpa
       <img class="rv" src="img/marta-multiple.jpg" alt="Retrato de Marta sonriendo, en una foto con exposición múltiple" style="width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: 50% 50%; display: block">
       <div style="display: flex; flex-direction: column; gap: 24px">
         <span class="ab-lab" style="color: #E9C2F8">{ encantada }</span>
-        <h2 class="ab-h2">Hola, soy Marta. Encantada :)</h2>
+        <h2 class="ab-h2">Hola, soy Marta.</h2>
         <p style="margin: 0; font-size: 15px; line-height: 1.65">Soy directora creativa y diseñadora. Me dedico a explorar, definir y dar forma a ideas para convertirlas en marcas y proyectos con identidad propia.</p><p style="margin: 0; font-size: 15px; line-height: 1.65">Llevo alrededor de diez años trabajando en diseño, comunicación y marketing en entornos muy distintos: proyectos culturales, universidad, comercio electrónico y empresas digitales.</p><p style="margin: 0; font-size: 15px; line-height: 1.65">He participado en creación de marca, campañas, dirección de arte y comunicación, y he trabajado en proyectos propios. Algo atraviesa todo lo que hago: me interesa tanto encontrar la idea que hay detrás de un proyecto como darle una forma que se pueda compartir con el mundo.</p><p style="margin: 0; font-size: 15px; line-height: 1.65">Por eso nace Marta Roxx Studio: un espacio donde uno estrategia, sensibilidad estética y exploración creativa para acompañar proyectos desde dentro hacia fuera.</p><p style="margin: 0; font-size: 15px; line-height: 1.65">Me gusta escuchar antes de proponer, investigar antes de decidir y experimentar antes de dar algo por hecho.</p><p style="margin: 0; font-size: 15px; line-height: 1.65">Y sí, también utilizo inteligencia artificial y herramientas digitales, con criterio: para quitar trabajo repetitivo y abrir posibilidades sin perder las ideas, la mirada y las decisiones humanas.</p>
         <svg viewBox="0 0 260 70" style="width: 200px" aria-label="Firma: Marta"><path d="M6 52 C20 10 30 10 30 48 C34 18 48 14 50 48 C54 22 66 20 66 44 C70 30 86 26 84 44 C82 56 70 50 78 40 C90 26 100 46 108 38 C116 30 112 18 120 50 C126 30 140 28 150 40 C160 52 176 30 186 36 C200 44 214 26 250 30" fill="none" stroke="#E9C2F8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
       </div>
@@ -193,10 +186,10 @@ nav.menu.ampliado .menu__abre:hover{color:#E9C2F8!important;border-color:transpa
         <span class="ab-lab">{ cómo trabajo }</span>
       </div>
       <div class="ab-vals">
-        <div class="ab-val" style="background:#F5F4EC;color:#0A4235"><svg viewBox="0 0 100 100" fill="none" stroke="#0A4235" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M50 6 L57 38 L90 26 L64 50 L90 74 L57 62 L50 94 L43 62 L10 74 L36 50 L10 26 L43 38Z"></path></svg><div><h3>Curiosidad</h3><p>Las buenas ideas aparecen cuando nos permitimos explorar. Me gusta hacer preguntas, conectar referencias y mirar más allá de la primera respuesta.</p></div></div>
-        <div class="ab-val" style="background:#f5f4ec;color:#0A4235"><svg viewBox="0 0 100 100" fill="none" stroke="#0A4235" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M8 50 Q50 10 92 50 Q50 90 8 50Z"></path><circle cx="50" cy="50" r="14"></circle><circle cx="50" cy="50" r="4" fill="currentColor"></circle></svg><div><h3>Propósito</h3><p>Antes de diseñar, quiero entender para qué existe un proyecto, qué quiere aportar y qué necesita comunicar. Esa claridad ayuda a tomar mejores decisiones.</p></div></div>
-        <div class="ab-val" style="background:#0A4235;color:#f5f4ec"><svg viewBox="0 0 100 100" fill="none" stroke="#f5f4ec" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M20 60 C6 44 22 22 40 30 C52 12 80 20 76 40 C94 50 84 78 62 74 C50 92 26 84 20 60Z"></path><path d="M58 84 L90 52"></path></svg><div><h3>Amabilidad</h3><p>Creo en trabajar en equipo, escuchar y construir sin juicios. El proceso creativo puede ser exigente, pero no tiene por qué ser una carrera de obstáculos.</p></div></div>
-        <div class="ab-val" style="background:#f5f4ec;color:#0A4235"><svg viewBox="0 0 100 100" fill="none" stroke="#0A4235" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M50 50 m0 -4 a4 4 0 1 1 -4 4 a8 8 0 1 1 8 8 a14 14 0 1 1 -14 -14 a22 22 0 1 1 22 22 a32 32 0 1 1 -32 -32"></path></svg><div><h3>Valentía</h3><p>Crear algo propio implica elegir, probar y exponerse. No hace falta tener todas las certezas para empezar; a veces hay que dar un primer paso para encontrarlas.</p></div></div>
+        <div class="ab-val" style="background:#F5F4EC;color:#0A4235"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M0 50A50 50 0 0 1 50 0V50Z" fill="#E9C2F8"></path><path d="M50 50V0A50 50 0 0 0 100 50Z" fill="#FF6733"></path><path d="M50 50H100A50 50 0 0 1 50 100Z" fill="#E9C2F8"></path><path d="M50 50V100A50 50 0 0 0 0 50Z" fill="#0A4235"></path></svg><div><h3>Curiosidad</h3><p>Las buenas ideas aparecen cuando nos permitimos explorar. Me gusta hacer preguntas, conectar referencias y mirar más allá de la primera respuesta.</p></div></div>
+        <div class="ab-val" style="background:#f5f4ec;color:#0A4235"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50" fill="#C8D4FA"></circle><circle cx="50" cy="50" r="31" fill="#0A4235"></circle><circle cx="50" cy="50" r="13" fill="#FF6733"></circle></svg><div><h3>Propósito</h3><p>Antes de diseñar, quiero entender para qué existe un proyecto, qué quiere aportar y qué necesita comunicar. Esa claridad ayuda a tomar mejores decisiones.</p></div></div>
+        <div class="ab-val" style="background:#0A4235;color:#f5f4ec"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0A50 50 0 0 0 50 100Z" fill="#E9C2F8"></path><path d="M50 0A50 50 0 0 1 50 100Z" fill="#F4F1B6"></path><circle cx="50" cy="50" r="17" fill="#FF6733"></circle></svg><div><h3>Amabilidad</h3><p>Creo en trabajar en equipo, escuchar y construir sin juicios. El proceso creativo puede ser exigente, pero no tiene por qué ser una carrera de obstáculos.</p></div></div>
+        <div class="ab-val" style="background:#f5f4ec;color:#0A4235"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M0 100A33.3 33.3 0 0 1 33.3 66.7V100Z" fill="#C8D4FA"></path><path d="M33.3 100V66.7A33.3 33.3 0 0 1 66.7 33.3V100Z" fill="#E9C2F8"></path><path d="M66.7 100V33.3A33.3 33.3 0 0 1 100 0V100Z" fill="#FF6733"></path></svg><div><h3>Valentía</h3><p>Crear algo propio implica elegir, probar y exponerse. No hace falta tener todas las certezas para empezar; a veces hay que dar un primer paso para encontrarlas.</p></div></div>
       </div>
     </div>
   </section>
@@ -204,7 +197,7 @@ nav.menu.ampliado .menu__abre:hover{color:#E9C2F8!important;border-color:transpa
   
 
 
-  <section style="background: #f5f4ec; color: #0A4235; padding: clamp(64px, 8vw, 112px) clamp(20px, 4vw, 56px)">
+  <section style="background: #C8D4FA; color: #0A4235; padding: clamp(64px, 8vw, 112px) clamp(20px, 4vw, 56px)">
     <div style="max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: clamp(32px, 5vw, 72px); align-items: start">
       <div style="display: flex; flex-direction: column; gap: 24px"><h2 style="margin: 0; font:300 clamp(40px,11vw,56px)/1 'Newsreader', Georgia, serif;letter-spacing:-.03em; letter-spacing: -.04em; color: #0A4235">Por qué trabajo así</h2></div>
       <div style="display: flex; flex-direction: column; gap: 28px"><p style="margin: 0; font-size: 15px; line-height: 1.65">A lo largo de mi experiencia he visto que muchos procesos creativos parten de una idea muy clara y de un objetivo definido. Pero no siempre empezamos ahí.<br><br>A veces tenemos demasiadas ideas y no sabemos cuál elegir. Otras veces sentimos que el proyecto en marcha ya no nos representa. O sabemos lo que queremos contar, pero no cómo hacerlo visible.<br><br>Me interesa trabajar en ese espacio: entre lo que todavía está por descubrir y lo que ya podemos empezar a construir. Porque antes de dar forma a algo, necesitamos entender qué queremos que sea.</p><p style="margin: 0; font-size: 15px; line-height: 1.65">Cuento cómo es el proceso, paso a paso, en <a href="servicios.html#proceso" style="color: inherit">Servicios</a>.</p></div>
@@ -232,24 +225,6 @@ nav.menu.ampliado .menu__abre:hover{color:#E9C2F8!important;border-color:transpa
     </div>
   </section>
 
-  
-  <section aria-label="Lo que me mueve" class="ab-mq"><div class="ab-mq__in"><span>✳ { teatro }</span><span>✳ { Londres }</span><span>✳ { Guatemala }</span><span>✳ { el juego }</span><span>✳ { el cuerpo }</span><span>✳ { yoga }</span><span>✳ { papel y tinta }</span><span>✳ { Arduino }</span><span>✳ { código creativo }</span><span>✳ { Madrid }</span><span>✳ { caminar }</span><span>✳ { páginas matutinas }</span><span>✳ { teatro }</span><span>✳ { Londres }</span><span>✳ { Guatemala }</span><span>✳ { el juego }</span><span>✳ { el cuerpo }</span><span>✳ { yoga }</span><span>✳ { papel y tinta }</span><span>✳ { Arduino }</span><span>✳ { código creativo }</span><span>✳ { Madrid }</span><span>✳ { caminar }</span><span>✳ { páginas matutinas }</span></div></section>
-
-  
-  <section style="background: #f5f4ec; padding: clamp(64px, 8vw, 112px) clamp(20px, 4vw, 56px)">
-    <div class="ab-wrap" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: clamp(32px, 5vw, 72px); align-items: center">
-      <div style="display: flex; justify-content: center; position: relative">
-        <div class="ruleta" style="transform: rotate(0deg)"><svg viewBox="-100 -100 200 200" aria-hidden="true"><path d="M0,0 L-36.7,-88.7 A96,96 0 0 1 36.7,-88.7Z" fill="#E9C2F8" stroke="#0A4235" stroke-width=".8"></path><text transform="rotate(0) translate(0,-66)" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#0A4235">calma</text><path d="M0,0 L36.7,-88.7 A96,96 0 0 1 88.7,-36.7Z" fill="#f5f4ec" stroke="#0A4235" stroke-width=".8"></path><text transform="rotate(45) translate(0,-66)" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#0A4235">miedo</text><path d="M0,0 L88.7,-36.7 A96,96 0 0 1 88.7,36.7Z" fill="#E9C2F8" stroke="#0A4235" stroke-width=".8"></path><text transform="rotate(90) translate(0,-66)" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#0A4235">ganas</text><path d="M0,0 L88.7,36.7 A96,96 0 0 1 36.7,88.7Z" fill="#f5f4ec" stroke="#0A4235" stroke-width=".8"></path><text transform="rotate(135) translate(0,-66)" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#0A4235">cansancio</text><path d="M0,0 L36.7,88.7 A96,96 0 0 1 -36.7,88.7Z" fill="#E9C2F8" stroke="#0A4235" stroke-width=".8"></path><text transform="rotate(180) translate(0,-66)" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#0A4235">ilusión</text><path d="M0,0 L-36.7,88.7 A96,96 0 0 1 -88.7,36.7Z" fill="#f5f4ec" stroke="#0A4235" stroke-width=".8"></path><text transform="rotate(225) translate(0,-66)" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#0A4235">duda</text><path d="M0,0 L-88.7,36.7 A96,96 0 0 1 -88.7,-36.7Z" fill="#E9C2F8" stroke="#0A4235" stroke-width=".8"></path><text transform="rotate(270) translate(0,-66)" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#0A4235">rabia</text><path d="M0,0 L-88.7,-36.7 A96,96 0 0 1 -36.7,-88.7Z" fill="#f5f4ec" stroke="#0A4235" stroke-width=".8"></path><text transform="rotate(315) translate(0,-66)" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#0A4235">ternura</text><circle r="14" fill="#0A4235"></circle></svg></div>
-        <svg viewBox="0 0 20 20" aria-hidden="true" style="position: absolute; top: -6px; left: 50%; width: 26px; transform: translateX(-50%)"><path d="M2 2 H18 L10 18Z" fill="#0A4235"></path></svg>
-      </div>
-      <div style="display: flex; flex-direction: column; gap: 22px; max-width: 480px">
-        <span class="ab-lab">{ la ruleta de marta }</span>
-        <h2 class="ab-h2">¿Cómo estás hoy?</h2>
-        <p aria-live="polite" style="margin: 0; min-height: 3em; font:300 24px/1.2 'Newsreader', Georgia, serif;letter-spacing:-.03em; letter-spacing: -.01em">Gira la ruleta y te hago una pregunta.</p>
-        <button class="mbtn" type="button" style="align-self: flex-start">{ gira la ruleta }</button>
-      </div>
-    </div>
-  </section>
 
   
   <section style="background: #E9C2F8; padding: clamp(64px, 8vw, 112px) clamp(20px, 4vw, 56px)">
@@ -310,7 +285,7 @@ nav.menu.ampliado .menu__abre:hover{color:#E9C2F8!important;border-color:transpa
       <img class="rv" src="img/marta-multiple.jpg" alt="Retrato de Marta sonriendo, en una foto con exposición múltiple" style="width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: 50% 50%; display: block">
       <div style="display: flex; flex-direction: column; gap: 24px">
         <span class="ab-lab" style="color: #E9C2F8">{ encantada }</span>
-        <h2 class="ab-h2">Hola, soy Marta. Encantada :)</h2>
+        <h2 class="ab-h2">Hola, soy Marta.</h2>
         <p style="margin: 0; font-size: 15px; line-height: 1.65">Soy directora creativa y diseñadora. Me dedico a explorar, definir y dar forma a ideas para convertirlas en marcas y proyectos con identidad propia.</p><p style="margin: 0; font-size: 15px; line-height: 1.65">Llevo alrededor de diez años trabajando en diseño, comunicación y marketing en entornos muy distintos: proyectos culturales, universidad, comercio electrónico y empresas digitales.</p><p style="margin: 0; font-size: 15px; line-height: 1.65">He participado en creación de marca, campañas, dirección de arte y comunicación, y he trabajado en proyectos propios. Algo atraviesa todo lo que hago: me interesa tanto encontrar la idea que hay detrás de un proyecto como darle una forma que se pueda compartir con el mundo.</p><p style="margin: 0; font-size: 15px; line-height: 1.65">Por eso nace Marta Roxx Studio: un espacio donde uno estrategia, sensibilidad estética y exploración creativa para acompañar proyectos desde dentro hacia fuera.</p><p style="margin: 0; font-size: 15px; line-height: 1.65">Me gusta escuchar antes de proponer, investigar antes de decidir y experimentar antes de dar algo por hecho.</p><p style="margin: 0; font-size: 15px; line-height: 1.65">Y sí, también utilizo inteligencia artificial y herramientas digitales, con criterio: para quitar trabajo repetitivo y abrir posibilidades sin perder las ideas, la mirada y las decisiones humanas.</p>
         <svg viewBox="0 0 260 70" style="width: 200px" aria-label="Firma: Marta"><path d="M6 52 C20 10 30 10 30 48 C34 18 48 14 50 48 C54 22 66 20 66 44 C70 30 86 26 84 44 C82 56 70 50 78 40 C90 26 100 46 108 38 C116 30 112 18 120 50 C126 30 140 28 150 40 C160 52 176 30 186 36 C200 44 214 26 250 30" fill="none" stroke="#E9C2F8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </div>
@@ -347,10 +322,10 @@ nav.menu.ampliado .menu__abre:hover{color:#E9C2F8!important;border-color:transpa
         <span class="ab-lab">{ cómo trabajo }</span>
       </div>
       <div class="ab-vals">
-        <div class="ab-val" style="background:#F5F4EC;color:#0A4235"><svg viewBox="0 0 100 100" fill="none" stroke="#0A4235" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M50 6 L57 38 L90 26 L64 50 L90 74 L57 62 L50 94 L43 62 L10 74 L36 50 L10 26 L43 38Z"/></svg><div><h3>Curiosidad</h3><p>Las buenas ideas aparecen cuando nos permitimos explorar. Me gusta hacer preguntas, conectar referencias y mirar más allá de la primera respuesta.</p></div></div>
-        <div class="ab-val" style="background:#f5f4ec;color:#0A4235"><svg viewBox="0 0 100 100" fill="none" stroke="#0A4235" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M8 50 Q50 10 92 50 Q50 90 8 50Z"/><circle cx="50" cy="50" r="14"/><circle cx="50" cy="50" r="4" fill="currentColor"/></svg><div><h3>Propósito</h3><p>Antes de diseñar, quiero entender para qué existe un proyecto, qué quiere aportar y qué necesita comunicar. Esa claridad ayuda a tomar mejores decisiones.</p></div></div>
-        <div class="ab-val" style="background:#0A4235;color:#f5f4ec"><svg viewBox="0 0 100 100" fill="none" stroke="#f5f4ec" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M20 60 C6 44 22 22 40 30 C52 12 80 20 76 40 C94 50 84 78 62 74 C50 92 26 84 20 60Z"/><path d="M58 84 L90 52"/></svg><div><h3>Amabilidad</h3><p>Creo en trabajar en equipo, escuchar y construir sin juicios. El proceso creativo puede ser exigente, pero no tiene por qué ser una carrera de obstáculos.</p></div></div>
-        <div class="ab-val" style="background:#f5f4ec;color:#0A4235"><svg viewBox="0 0 100 100" fill="none" stroke="#0A4235" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M50 50 m0 -4 a4 4 0 1 1 -4 4 a8 8 0 1 1 8 8 a14 14 0 1 1 -14 -14 a22 22 0 1 1 22 22 a32 32 0 1 1 -32 -32"/></svg><div><h3>Valentía</h3><p>Crear algo propio implica elegir, probar y exponerse. No hace falta tener todas las certezas para empezar; a veces hay que dar un primer paso para encontrarlas.</p></div></div>
+        <div class="ab-val" style="background:#F5F4EC;color:#0A4235"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M0 50A50 50 0 0 1 50 0V50Z" fill="#E9C2F8"></path><path d="M50 50V0A50 50 0 0 0 100 50Z" fill="#FF6733"></path><path d="M50 50H100A50 50 0 0 1 50 100Z" fill="#E9C2F8"></path><path d="M50 50V100A50 50 0 0 0 0 50Z" fill="#0A4235"></path></svg><div><h3>Curiosidad</h3><p>Las buenas ideas aparecen cuando nos permitimos explorar. Me gusta hacer preguntas, conectar referencias y mirar más allá de la primera respuesta.</p></div></div>
+        <div class="ab-val" style="background:#f5f4ec;color:#0A4235"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50" fill="#C8D4FA"></circle><circle cx="50" cy="50" r="31" fill="#0A4235"></circle><circle cx="50" cy="50" r="13" fill="#FF6733"></circle></svg><div><h3>Propósito</h3><p>Antes de diseñar, quiero entender para qué existe un proyecto, qué quiere aportar y qué necesita comunicar. Esa claridad ayuda a tomar mejores decisiones.</p></div></div>
+        <div class="ab-val" style="background:#0A4235;color:#f5f4ec"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0A50 50 0 0 0 50 100Z" fill="#E9C2F8"></path><path d="M50 0A50 50 0 0 1 50 100Z" fill="#F4F1B6"></path><circle cx="50" cy="50" r="17" fill="#FF6733"></circle></svg><div><h3>Amabilidad</h3><p>Creo en trabajar en equipo, escuchar y construir sin juicios. El proceso creativo puede ser exigente, pero no tiene por qué ser una carrera de obstáculos.</p></div></div>
+        <div class="ab-val" style="background:#f5f4ec;color:#0A4235"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M0 100A33.3 33.3 0 0 1 33.3 66.7V100Z" fill="#C8D4FA"></path><path d="M33.3 100V66.7A33.3 33.3 0 0 1 66.7 33.3V100Z" fill="#E9C2F8"></path><path d="M66.7 100V33.3A33.3 33.3 0 0 1 100 0V100Z" fill="#FF6733"></path></svg><div><h3>Valentía</h3><p>Crear algo propio implica elegir, probar y exponerse. No hace falta tener todas las certezas para empezar; a veces hay que dar un primer paso para encontrarlas.</p></div></div>
       </div>
     </div>
   </section>
@@ -358,7 +333,7 @@ nav.menu.ampliado .menu__abre:hover{color:#E9C2F8!important;border-color:transpa
   <!-- ENCANTADA -->
 
 
-  <section style="background: #f5f4ec; color: #0A4235; padding: clamp(64px, 8vw, 112px) clamp(20px, 4vw, 56px)">
+  <section style="background: #C8D4FA; color: #0A4235; padding: clamp(64px, 8vw, 112px) clamp(20px, 4vw, 56px)">
     <div style="max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: clamp(32px, 5vw, 72px); align-items: start">
       <div style="display: flex; flex-direction: column; gap: 24px"><h2 style="margin: 0; font:300 clamp(40px,11vw,56px)/1 'Newsreader', Georgia, serif;letter-spacing:-.03em; letter-spacing: -.04em; color: #0A4235">Por qué trabajo así</h2></div>
       <div style="display: flex; flex-direction: column; gap: 28px"><p style="margin: 0; font-size: 15px; line-height: 1.65">A lo largo de mi experiencia he visto que muchos procesos creativos parten de una idea muy clara y de un objetivo definido. Pero no siempre empezamos ahí.<br><br>A veces tenemos demasiadas ideas y no sabemos cuál elegir. Otras veces sentimos que el proyecto en marcha ya no nos representa. O sabemos lo que queremos contar, pero no cómo hacerlo visible.<br><br>Me interesa trabajar en ese espacio: entre lo que todavía está por descubrir y lo que ya podemos empezar a construir. Porque antes de dar forma a algo, necesitamos entender qué queremos que sea.</p><p style="margin: 0; font-size: 15px; line-height: 1.65">Cuento cómo es el proceso, paso a paso, en <a href="servicios.html#proceso" style="color: inherit">Servicios</a>.</p></div>
@@ -386,24 +361,6 @@ nav.menu.ampliado .menu__abre:hover{color:#E9C2F8!important;border-color:transpa
     </div>
   </section>
 
-  <!-- LO QUE ME MUEVE -->
-  <section aria-label="Lo que me mueve" class="ab-mq"><div class="ab-mq__in"><span>✳ { teatro }</span><span>✳ { Londres }</span><span>✳ { Guatemala }</span><span>✳ { el juego }</span><span>✳ { el cuerpo }</span><span>✳ { yoga }</span><span>✳ { papel y tinta }</span><span>✳ { Arduino }</span><span>✳ { código creativo }</span><span>✳ { Madrid }</span><span>✳ { caminar }</span><span>✳ { páginas matutinas }</span><span>✳ { teatro }</span><span>✳ { Londres }</span><span>✳ { Guatemala }</span><span>✳ { el juego }</span><span>✳ { el cuerpo }</span><span>✳ { yoga }</span><span>✳ { papel y tinta }</span><span>✳ { Arduino }</span><span>✳ { código creativo }</span><span>✳ { Madrid }</span><span>✳ { caminar }</span><span>✳ { páginas matutinas }</span></div></section>
-
-  <!-- RULETA -->
-  <section style="background: #f5f4ec; padding: clamp(64px, 8vw, 112px) clamp(20px, 4vw, 56px)">
-    <div class="ab-wrap" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: clamp(32px, 5vw, 72px); align-items: center">
-      <div style="display: flex; justify-content: center; position: relative">
-        <div class="ruleta" style="transform: rotate({{ruletaGrados}}deg)"><svg viewBox="-100 -100 200 200" aria-hidden="true"><path d="M0,0 L-36.7,-88.7 A96,96 0 0 1 36.7,-88.7Z" fill="#E9C2F8" stroke="#0A4235" stroke-width=".8"/><text transform="rotate(0) translate(0,-66)" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#0A4235">calma</text><path d="M0,0 L36.7,-88.7 A96,96 0 0 1 88.7,-36.7Z" fill="#f5f4ec" stroke="#0A4235" stroke-width=".8"/><text transform="rotate(45) translate(0,-66)" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#0A4235">miedo</text><path d="M0,0 L88.7,-36.7 A96,96 0 0 1 88.7,36.7Z" fill="#E9C2F8" stroke="#0A4235" stroke-width=".8"/><text transform="rotate(90) translate(0,-66)" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#0A4235">ganas</text><path d="M0,0 L88.7,36.7 A96,96 0 0 1 36.7,88.7Z" fill="#f5f4ec" stroke="#0A4235" stroke-width=".8"/><text transform="rotate(135) translate(0,-66)" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#0A4235">cansancio</text><path d="M0,0 L36.7,88.7 A96,96 0 0 1 -36.7,88.7Z" fill="#E9C2F8" stroke="#0A4235" stroke-width=".8"/><text transform="rotate(180) translate(0,-66)" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#0A4235">ilusión</text><path d="M0,0 L-36.7,88.7 A96,96 0 0 1 -88.7,36.7Z" fill="#f5f4ec" stroke="#0A4235" stroke-width=".8"/><text transform="rotate(225) translate(0,-66)" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#0A4235">duda</text><path d="M0,0 L-88.7,36.7 A96,96 0 0 1 -88.7,-36.7Z" fill="#E9C2F8" stroke="#0A4235" stroke-width=".8"/><text transform="rotate(270) translate(0,-66)" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#0A4235">rabia</text><path d="M0,0 L-88.7,-36.7 A96,96 0 0 1 -36.7,-88.7Z" fill="#f5f4ec" stroke="#0A4235" stroke-width=".8"/><text transform="rotate(315) translate(0,-66)" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#0A4235">ternura</text><circle r="14" fill="#0A4235"/></svg></div>
-        <svg viewBox="0 0 20 20" aria-hidden="true" style="position: absolute; top: -6px; left: 50%; width: 26px; transform: translateX(-50%)"><path d="M2 2 H18 L10 18Z" fill="#0A4235"/></svg>
-      </div>
-      <div style="display: flex; flex-direction: column; gap: 22px; max-width: 480px">
-        <span class="ab-lab">{ la ruleta de marta }</span>
-        <h2 class="ab-h2">¿Cómo estás hoy?</h2>
-        <p aria-live="polite" style="margin: 0; min-height: 3em; font:300 24px/1.2 'Newsreader', Georgia, serif;letter-spacing:-.03em; letter-spacing: -.01em">{{ruletaTexto}}</p>
-        <button class="mbtn" type="button" onClick="{{girar}}" style="align-self: flex-start">{ gira la ruleta }</button>
-      </div>
-    </div>
-  </section>
 
   <!-- CTA -->
   <section style="background: #E9C2F8; padding: clamp(64px, 8vw, 112px) clamp(20px, 4vw, 56px)">
@@ -476,15 +433,6 @@ class Component extends DCLogic {
       menuAbierto: abierto ? 'true' : 'false',
       menuClase: abierto ? 'ampliado' : '',
       alternarMenu: () => this.setState({ menu: !abierto }),
-      ruletaGrados: st.giro || 0,
-      ruletaTexto: st.pregunta || 'Gira la ruleta y te hago una pregunta.',
-      girar: () => {
-        const E = ['calma','miedo','ganas','cansancio','ilusión','duda','rabia','ternura'];
-        const Q = ['¿Qué quieres crear desde aquí?','¿Qué es lo mejor que podría pasar?','¿Cuál es el paso más pequeño que puedes dar hoy?','¿Qué puedes soltar esta semana?','¿A quién se lo quieres contar?','¿Qué harías si no tuvieras miedo?','¿Qué límite necesitas poner?','¿Cómo puedes cuidarte hoy?'];
-        const i = Math.floor(Math.random() * 8);
-        const base = (st.giro || 0) - ((st.giro || 0) % 360);
-        this.setState({ giro: base + 1440 + (360 - i * 45), pregunta: '{ ' + E[i] + ' } ' + Q[i] });
-      }
     };
   }
   componentDidMount() {
